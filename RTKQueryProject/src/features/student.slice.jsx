@@ -50,11 +50,28 @@ export const studentApi = createApi({
       }),
       invalidatesTags: ["Student"], // after creating a student, we invalidate the student tag to refetch the latest data
     }),
+     deleteStudent: builder.mutation({
+      query: (id) => ({
+        url: `/crud/${id}`,
+        method: "DELETE",
+     
+      }),
+      invalidatesTags: ["Student"], // after creating a student, we invalidate the student tag to refetch the latest data
+    }),
+
+    updateStudent: builder.mutation({
+      query: ({id, student}) => ({
+        url: `/crud/${id}`,
+        method: "PUT",
+        body: student,
+      }),
+      invalidatesTags: ["Student"], // after creating a student, we invalidate the student tag to refetch the latest data
+    }),
   }),
 });
 
 // here between use and Query is the name of the endpoint
 // so if the endpoint is getStudents, it will be useGetStudentsQuery
-export const { useGetStudentsQuery, useCreateStudentMutation } = studentApi;
+export const { useGetStudentsQuery, useCreateStudentMutation , useDeleteStudentMutation, useUpdateStudentMutation} = studentApi;
 export const { setSearchTerm } = searchSlice.actions;
 export default searchSlice.reducer;
